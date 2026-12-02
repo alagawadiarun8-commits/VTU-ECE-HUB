@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-hand: 'Kalam', 'Segoe Print', cursive;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+.font-serif-prose {
+  font-family: var(--font-serif);
+}
+
+.font-handwriting {
+  font-family: var(--font-hand);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Realistic Lined Engineering Notebook Page */
+.notebook-sheet {
+  position: relative;
+  background-color: #fcf9f2;
+  background-image:
+    linear-gradient(to right, transparent 0, transparent 44px, rgba(220, 38, 38, 0.28) 44px, rgba(220, 38, 38, 0.28) 45.5px, transparent 45.5px, transparent 48.5px, rgba(220, 38, 38, 0.16) 48.5px, rgba(220, 38, 38, 0.16) 49.5px, transparent 49.5px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(59, 130, 246, 0.16) 31px, rgba(59, 130, 246, 0.16) 32px);
+  background-size: 100% 100%, 100% 32px;
+  background-position: 0 0, 0 12px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+.dark .notebook-sheet {
+  background-color: #0d1626;
+  background-image:
+    linear-gradient(to right, transparent 0, transparent 44px, rgba(248, 113, 113, 0.24) 44px, rgba(248, 113, 113, 0.24) 45.5px, transparent 45.5px, transparent 48.5px, rgba(248, 113, 113, 0.14) 48.5px, rgba(248, 113, 113, 0.14) 49.5px, transparent 49.5px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(96, 165, 250, 0.13) 31px, rgba(96, 165, 250, 0.13) 32px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 639px) {
+  .notebook-sheet {
+    background-image:
+      linear-gradient(to right, transparent 0, transparent 22px, rgba(220, 38, 38, 0.24) 22px, rgba(220, 38, 38, 0.24) 23px, transparent 23px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(59, 130, 246, 0.15) 31px, rgba(59, 130, 246, 0.15) 32px);
+  }
+  .dark .notebook-sheet {
+    background-image:
+      linear-gradient(to right, transparent 0, transparent 22px, rgba(248, 113, 113, 0.2) 22px, rgba(248, 113, 113, 0.2) 23px, transparent 23px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(96, 165, 250, 0.12) 31px, rgba(96, 165, 250, 0.12) 32px);
+  }
+}
+
+.ink-blue {
+  color: #1e3a8a;
+}
+.dark .ink-blue {
+  color: #93c5fd;
+}
+
+.ink-black {
+  color: #111827;
+}
+.dark .ink-black {
+  color: #f1f5f9;
+}
+
+.ink-red {
+  color: #b91c1c;
+}
+.dark .ink-red {
+  color: #fda4af;
+}
+
+.ink-green {
+  color: #065f46;
+}
+.dark .ink-green {
+  color: #6ee7b7;
+}
+
+@media print {
+  header,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .notebook-sheet {
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "VTU ECE HUB – 5th Semester",
+  "description": "Complete module-wise VTU 5th Semester ECE study hub with textbook notes, interactive diagrams, formulas, exam questions, MCQs, and study materials across all 8 subjects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
